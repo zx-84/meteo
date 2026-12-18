@@ -7,22 +7,36 @@
 </head>
 <body>
   <h1>Météo à La Réunion</h1>
-  <p id="temp">Chargement…</p>
+  <p id="temperature">Chargement…</p>
+  <p id="pluie">Chargement…</p>
+  <p id="vent_vitesse">Chargement…</p>
+  <p id="humidite">Chargement…</p>
 
   <script>
     fetch("./meteo.json")
       .then(r => r.json())
       .then(data => {
-        const temp = data.current?.temperature_2m;
-        const unite = data.current_units?.temperature_2m ?? "°C";
-        const heure = data.current?.time;
+        const c = data.current ?? {};
+        const u = data.current_units ?? {};
+        const heure = c.time ?? "";
         const fuseau = data.timezone_abbreviation ?? "";
-        document.getElementById("temp").textContent =
-          `Température : ${temp} ${unite} (relevé : ${heure} ${fuseau})`;
+        const meta = `(relevé : ${heure} ${fuseau})`;
+
+        document.getElementById("temperature").textContent =
+          `Température : ${c.temperature_2m ?? "-"} ${u.temperature_2m ?? "°C"} ${meta}`;
+
+        document.getElementById("pluie").textContent =
+          `Précipitations : ${c.precipitation ?? "-"} ${u.precipitation ?? "mm"} ${meta}`;
+
+        document.getElementById("vent_vitesse").textContent =
+          `Vitesse du vent : ${c.wind_speed_10m ?? "-"} ${u.wind_speed_10m ?? "km/h"} ${meta}`;
+
+        document.getElementById("humidite").textContent =
+          `Humidité : ${c.relative_humidity_2m ?? "-"} ${u.relative_humidity_2m ?? "%"} ${meta}`;
       })
       .catch(() => {
-        document.getElementById("temp").textContent =
-          "Données pas encore générées. Lance l'action GitHub.";
+        document.getElementById("temperature").textContent =
+          "Erreur de chargement de meteo.json.";
       });
   </script>
 </body>
