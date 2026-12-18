@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Météo à La Réunion</title>
+</head>
+<body>
+  <h1>Météo à La Réunion</h1>
+  <p id="temp">Chargement…</p>
+
+  <script>
+    fetch("./meteo.json")
+      .then(r => r.json())
+      .then(data => {
+        const temp = data.current?.temperature_2m;
+        const unite = data.current_units?.temperature_2m ?? "°C";
+        const heure = data.current?.time;
+        const fuseau = data.timezone_abbreviation ?? "";
+        document.getElementById("temp").textContent =
+          `Température : ${temp} ${unite} (relevé : ${heure} ${fuseau})`;
+      })
+      .catch(() => {
+        document.getElementById("temp").textContent =
+          "Données pas encore générées. Lance l'action GitHub.";
+      });
+  </script>
+</body>
+</html>
