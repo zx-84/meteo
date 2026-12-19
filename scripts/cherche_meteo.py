@@ -2,7 +2,7 @@ import json
 import urllib.request
 from pathlib import Path
 
-url = "https://api.open-meteo.com/v1/forecast?latitude=-20.9967&longitude=55.6778&current=temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m&timezone=Indian%2FReunion"
+url = "https://api.open-meteo.com/v1/forecast?latitude=-21.000238&longitude=55.684327&current=temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m&timezone=Indian%2FReunion"
 
 reponse = urllib.request.urlopen(url)
 texte = reponse.read().decode("utf-8")
