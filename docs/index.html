@@ -20,7 +20,7 @@
         const u = data.current_units ?? {};
         const heure = c.time ?? "";
         const fuseau = data.timezone_abbreviation ?? "";
-        const meta = `(relevé : ${heure})`;
+        const meta = `(relevé : ${heure} ${fuseau})`;
 
         document.getElementById("temperature").textContent =
           `Température : ${c.temperature_2m ?? "-"} ${u.temperature_2m ?? "°C"} ${meta}`;
