@@ -4,13 +4,145 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Météo à La Réunion</title>
+  <style>
+    :root {
+      --bg-top: #0f2942;
+      --bg-bottom: #08121e;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.18), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    }
+
+    .dashboard {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .metric-value {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 650;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric--temp .metric-value {
+      color: var(--accent);
+    }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .dashboard {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Météo à La Réunion</h1>
-  <p id="temperature">Chargement…</p>
-  <p id="pluie">Chargement…</p>
-  <p id="vent_vitesse">Chargement…</p>
-  <p id="humidite">Chargement…</p>
+  <main class="dashboard">
+    <header class="header">
+      <p class="eyebrow">Bras-Panon · Station auto</p>
+      <h1>Météo à La Réunion</h1>
+    </header>
+
+    <section class="grid" aria-label="Conditions météorologiques actuelles">
+      <article class="metric metric--temp">
+        <p class="metric-label">Température</p>
+        <p class="metric-value" id="temperature">Chargement…</p>
+      </article>
+
+      <article class="metric">
+        <p class="metric-label">Précipitations</p>
+        <p class="metric-value" id="pluie">Chargement…</p>
+      </article>
+
+      <article class="metric">
+        <p class="metric-label">Vitesse du vent</p>
+        <p class="metric-value" id="vent_vitesse">Chargement…</p>
+      </article>
+
+      <article class="metric">
+        <p class="metric-label">Humidité</p>
+        <p class="metric-value" id="humidite">Chargement…</p>
+      </article>
+    </section>
+
+    <footer class="footer" id="meta">Chargement du relevé…</footer>
+  </main>
 
   <script>
     fetch("./meteo.json")
@@ -20,22 +152,28 @@
         const u = data.current_units ?? {};
         const heure = c.time ?? "";
         const fuseau = data.timezone_abbreviation ?? "";
-        const meta = `(relevé : ${heure} ${fuseau})`;
 
         document.getElementById("temperature").textContent =
-          `Température : ${c.temperature_2m ?? "-"} ${u.temperature_2m ?? "°C"} ${meta}`;
+          `${c.temperature_2m ?? "-"} ${u.temperature_2m ?? "°C"}`;
 
         document.getElementById("pluie").textContent =
-          `Précipitations : ${c.precipitation ?? "-"} ${u.precipitation ?? "mm"} ${meta}`;
+          `${c.precipitation ?? "-"} ${u.precipitation ?? "mm"}`;
 
         document.getElementById("vent_vitesse").textContent =
-          `Vitesse du vent : ${c.wind_speed_10m ?? "-"} ${u.wind_speed_10m ?? "km/h"} ${meta}`;
+          `${c.wind_speed_10m ?? "-"} ${u.wind_speed_10m ?? "km/h"}`;
 
         document.getElementById("humidite").textContent =
-          `Humidité : ${c.relative_humidity_2m ?? "-"} ${u.relative_humidity_2m ?? "%"} ${meta}`;
+          `${c.relative_humidity_2m ?? "-"} ${u.relative_humidity_2m ?? "%"}`;
+
+        document.getElementById("meta").textContent =
+          heure ? `Relevé : ${heure} ${fuseau}`.trim() : "Relevé indisponible";
       })
       .catch(() => {
-        document.getElementById("temperature").textContent =
+        document.getElementById("temperature").textContent = "-";
+        document.getElementById("pluie").textContent = "-";
+        document.getElementById("vent_vitesse").textContent = "-";
+        document.getElementById("humidite").textContent = "-";
+        document.getElementById("meta").textContent =
           "Erreur de chargement de meteo.json.";
       });
   </script>
