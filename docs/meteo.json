@@ -1,7 +1,7 @@
 {
   "latitude": -20.984182,
   "longitude": 55.679512,
-  "generationtime_ms": 0.0642538070678711,
+  "generationtime_ms": 0.057578086853027344,
   "utc_offset_seconds": 14400,
   "timezone": "Indian/Reunion",
   "timezone_abbreviation": "GMT+4",
@@ -15,11 +15,11 @@
     "relative_humidity_2m": "%"
   },
   "current": {
-    "time": "2026-12-28T04:30",
+    "time": "2026-12-28T11:15",
     "interval": 900,
-    "temperature_2m": 25.5,
+    "temperature_2m": 32.5,
     "precipitation": 0.0,
-    "wind_speed_10m": 5.2,
-    "relative_humidity_2m": 74
+    "wind_speed_10m": 11.4,
+    "relative_humidity_2m": 49
   }
 }
